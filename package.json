@@ -1,0 +1,24 @@
+{
+  "name": "jopana-peer-learning",
+  "private": true,
+  "type": "module",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "cd client && ./node_modules/.bin/vite --port 8080",
+    "dev:client": "bun --cwd client run dev",
+    "dev:server": "cd server && node --watch src/server.js",
+    "build": "cd client && ./node_modules/.bin/vite build --outDir ../dist --emptyOutDir",
+    "build:dev": "cd client && ./node_modules/.bin/vite build --mode development --outDir ../dist --emptyOutDir",
+    "start:server": "cd server && node src/server.js",
+    "db:setup": "cd server && node scripts/db-setup.js",
+    "test": "cd server && npm test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.x",
+    "drizzle-orm": "0.x",
+    "postgres": "^4.2.0"
+  }
+}

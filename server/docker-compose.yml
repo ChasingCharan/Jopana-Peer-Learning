@@ -1,0 +1,23 @@
+# PostgreSQL with the Jopana schema + mock data built in.
+# Start:  npm run db:docker      (first start loads db/schema.sql then db/seed.sql)
+# Reset:  npm run db:docker:reset (deletes the volume and reloads the data)
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: jopana-db
+    environment:
+      POSTGRES_USER: jopana
+      POSTGRES_PASSWORD: jopana
+      POSTGRES_DB: jopana
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - jopana-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jopana -d jopana"]
+      interval: 3s
+      retries: 20
+volumes:
+  jopana-pgdata:
