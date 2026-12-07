@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { api } from "../api/client.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { languageName } from "../utils/format.js";
@@ -10,20 +10,31 @@ export default function Translatable({ kind, id, text, language }) {
   const [showOriginal, setShowOriginal] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
+  const requestId = useRef(0);
   const target = user?.preferredLanguage ?? "en";
   const differs = language !== target;
 
+  useLayoutEffect(() => {
+    requestId.current += 1;
+    setTranslated(null);
+    setShowOriginal(false);
+    setError(null);
+    setBusy(false);
+  }, [kind, id, text, language, target]);
+
   const run = async () => {
+    const currentRequestId = ++requestId.current;
     setBusy(true);
     setError(null);
     try {
       const r = await api.translate(kind, id);
+      if (requestId.current !== currentRequestId) return;
       if (r.error) setError(r.error);
       else setTranslated(r.text);
     } catch (e) {
-      setError(e.message);
+      if (requestId.current === currentRequestId) setError(e.message);
     } finally {
-      setBusy(false);
+      if (requestId.current === currentRequestId) setBusy(false);
     }
   };
 

@@ -28,6 +28,7 @@ export async function translateText(text, target) {
         ],
       }),
     });
+    console.log(res);
     if (!res.ok) {
       console.error("[translate]", res.status, await res.text());
       return UNAVAILABLE;

@@ -4,6 +4,7 @@ import { api } from "../api/client.js";
 import { useAction, useApi } from "../hooks/useApi.js";
 import StatusPill from "../components/StatusPill.jsx";
 import Translatable from "../components/Translatable.jsx";
+import ReadingLanguageSelector from "../components/ReadingLanguageSelector.jsx";
 import { formatTime, timeAgo } from "../utils/format.js";
 
 export default function DoubtDetail() {
@@ -18,7 +19,10 @@ export default function DoubtDetail() {
 
   return (
     <div className="stack">
-      <Link to={`/video/${d.video.id}`} className="link small">← {d.course.title} · Video {d.video.position} at {formatTime(d.timestampSec)}</Link>
+      <div className="row-between">
+        <Link to={`/video/${d.video.id}`} className="link small">← {d.course.title} · Video {d.video.position} at {formatTime(d.timestampSec)}</Link>
+        <ReadingLanguageSelector />
+      </div>
       <section className="card">
         <div className="row-between">
           <span className="small muted">{d.author.name} · {timeAgo(d.createdAt)}</span>

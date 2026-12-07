@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { api } from "../api/client.js";
 import { useApi } from "../hooks/useApi.js";
 import DoubtCard from "../components/DoubtCard.jsx";
+import ReadingLanguageSelector from "../components/ReadingLanguageSelector.jsx";
 
 export default function Doubts() {
   const [params, setParams] = useSearchParams();
@@ -12,10 +13,13 @@ export default function Doubts() {
     <div className="stack">
       <div className="row-between">
         <h1>Cohort doubts</h1>
-        <select aria-label="Course" value={courseId} onChange={(e) => setParams(e.target.value ? { courseId: e.target.value } : {})}>
-          <option value="">All courses</option>
-          {(courses.data ?? []).map((c) => <option key={c.cohortCourseId} value={c.id}>{c.title}</option>)}
-        </select>
+        <div className="row">
+          <ReadingLanguageSelector />
+          <select aria-label="Course" value={courseId} onChange={(e) => setParams(e.target.value ? { courseId: e.target.value } : {})}>
+            <option value="">All courses</option>
+            {(courses.data ?? []).map((c) => <option key={c.cohortCourseId} value={c.id}>{c.title}</option>)}
+          </select>
+        </div>
       </div>
       <p className="muted small">You only see doubts from your cohort, on videos you have reached.</p>
       {doubts.loading && <p className="muted">Loading…</p>}
